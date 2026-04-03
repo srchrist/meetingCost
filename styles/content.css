@@ -1,0 +1,171 @@
+/* meetingCost overlay — injected into calendar.google.com */
+
+#meetingcost-overlay {
+  --mc-primary: #1a73e8;
+  --mc-primary-light: #e8f0fe;
+  --mc-text: #202124;
+  --mc-text-secondary: #5f6368;
+  --mc-border: #dadce0;
+  --mc-bg: #ffffff;
+  --mc-radius: 8px;
+  --mc-shadow: 0 1px 3px rgba(60, 64, 67, 0.15);
+  --mc-font: 'Google Sans', Roboto, Arial, sans-serif;
+
+  background: var(--mc-bg);
+  border: 1px solid var(--mc-border);
+  border-left: 4px solid var(--mc-primary);
+  border-radius: var(--mc-radius);
+  box-shadow: var(--mc-shadow);
+  padding: 12px 16px 10px;
+  margin: 4px 0 12px 0;
+  font-family: var(--mc-font);
+  font-size: 13px;
+  color: var(--mc-text);
+  position: relative;
+  box-sizing: border-box;
+}
+
+#meetingcost-overlay .mc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+#meetingcost-overlay .mc-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--mc-primary);
+}
+
+#meetingcost-overlay .mc-settings-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--mc-text-secondary);
+  font-size: 16px;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+#meetingcost-overlay .mc-settings-btn:hover {
+  opacity: 1;
+}
+
+#meetingcost-overlay .mc-cost {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--mc-primary);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+#meetingcost-overlay .mc-cost.mc-estimate {
+  color: #1967d2;
+}
+
+#meetingcost-overlay .mc-est {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+#meetingcost-overlay .mc-cost.mc-allday {
+  font-size: 15px;
+  color: var(--mc-text-secondary);
+  font-weight: 500;
+}
+
+#meetingcost-overlay .mc-meta {
+  font-size: 12px;
+  color: var(--mc-text-secondary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+#meetingcost-overlay .mc-external {
+  font-size: 11px;
+  background: #fce8e6;
+  color: #c5221f;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+#meetingcost-overlay .mc-breakdown {
+  border-top: 1px solid var(--mc-border);
+  padding-top: 8px;
+}
+
+#meetingcost-overlay .mc-breakdown summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--mc-text-secondary);
+  font-weight: 500;
+  user-select: none;
+  margin-bottom: 6px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#meetingcost-overlay .mc-breakdown summary::-webkit-details-marker {
+  display: none;
+}
+
+#meetingcost-overlay .mc-breakdown summary::before {
+  content: '▸';
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+
+#meetingcost-overlay .mc-breakdown[open] summary::before {
+  transform: rotate(90deg);
+}
+
+#meetingcost-overlay .mc-breakdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#meetingcost-overlay .mc-breakdown th {
+  text-align: left;
+  color: var(--mc-text-secondary);
+  font-weight: 500;
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+#meetingcost-overlay .mc-breakdown td {
+  padding: 4px 4px;
+  vertical-align: middle;
+}
+
+#meetingcost-overlay .mc-breakdown td:last-child {
+  text-align: right;
+  font-weight: 500;
+}
+
+#meetingcost-overlay .mc-breakdown td.mc-default {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  #meetingcost-overlay {
+    --mc-bg: #2d2e30;
+    --mc-text: #e8eaed;
+    --mc-text-secondary: #9aa0a6;
+    --mc-border: #3c4043;
+    --mc-primary-light: #1a2a4a;
+  }
+}

@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: #202124;
+  width: 280px;
+  background: #fff;
+}
+
+.popup {
+  padding: 16px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+.cal-link {
+  font-size: 18px;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.cal-link:hover { opacity: 1; }
+
+.default-rate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8f0fe;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.default-rate-row .label {
+  font-size: 12px;
+  color: #1a73e8;
+  font-weight: 500;
+}
+
+.default-rate-row .value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+.divider {
+  border-top: 1px solid #f1f3f4;
+  margin: 12px 0;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #80868b;
+  margin-bottom: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input[type="email"],
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #202124;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+.salary-row {
+  display: flex;
+  align-items: center;
+}
+
+.prefix {
+  padding: 7px 8px;
+  background: #f1f3f4;
+  border: 1px solid #dadce0;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-size: 13px;
+  color: #5f6368;
+}
+
+.salary-row input {
+  border-radius: 0 6px 6px 0;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover { background: #1557b0; }
+
+.save-status {
+  font-size: 12px;
+  color: #137333;
+  text-align: center;
+  min-height: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.save-status.visible { opacity: 1; }
+
+.btn-options {
+  width: 100%;
+  background: none;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  color: #5f6368;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: center;
+}
+
+.btn-options:hover {
+  background: #f8f9fa;
+  color: #202124;
+}

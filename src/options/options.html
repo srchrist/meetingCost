@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meetingCost — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>meetingCost <span>Settings</span></h1>
+    </header>
+
+    <section class="card">
+      <h2>Global Settings</h2>
+      <div class="field">
+        <label for="orgDomain">Organization domain</label>
+        <input type="text" id="orgDomain" placeholder="acme.com" autocomplete="off">
+        <p class="hint">Only attendees from this domain count toward the cost. Auto-detected from your Google account.</p>
+      </div>
+      <div class="field">
+        <label for="defaultSalary">Default annual salary</label>
+        <div class="input-prefix">
+          <span class="prefix">$</span>
+          <input type="number" id="defaultSalary" min="0" step="1000" placeholder="60000">
+        </div>
+        <p class="hint">Used for internal attendees who don't have a saved salary. Cost shown as "est."</p>
+      </div>
+      <div class="field">
+        <label for="workingHours">Working hours per year</label>
+        <input type="number" id="workingHours" min="1" max="8760" step="1" placeholder="2080">
+        <p class="hint">Default is 2080 (52 weeks × 40 hrs). Used to convert annual salary to hourly rate.</p>
+      </div>
+      <div class="field">
+        <label for="currency">Currency symbol</label>
+        <input type="text" id="currency" maxlength="3" placeholder="$" style="width:60px">
+      </div>
+      <div class="field checkbox-field">
+        <label>
+          <input type="checkbox" id="showBreakdown">
+          Show per-person breakdown expanded by default
+        </label>
+      </div>
+      <button class="btn-primary" id="saveGlobal">Save settings</button>
+      <span class="save-status" id="globalStatus"></span>
+    </section>
+
+    <section class="card">
+      <h2>Attendee Salaries</h2>
+      <p class="section-hint">Salaries are saved by email and applied automatically to every meeting that person attends.</p>
+
+      <div class="table-toolbar">
+        <input type="text" id="searchRates" placeholder="Search by name or email&hellip;" class="search-input">
+        <div class="toolbar-actions">
+          <button class="btn-secondary" id="importBtn">Import CSV</button>
+          <button class="btn-secondary" id="exportBtn">Export CSV</button>
+          <button class="btn-primary" id="addPersonBtn">+ Add person</button>
+        </div>
+        <input type="file" id="csvFile" accept=".csv" style="display:none">
+      </div>
+
+      <div id="addPersonForm" class="add-form" style="display:none">
+        <input type="email" id="newEmail" placeholder="email@yourcompany.com" autocomplete="off">
+        <input type="text" id="newName" placeholder="Display name (optional)">
+        <div class="input-prefix">
+          <span class="prefix">$</span>
+          <input type="number" id="newSalary" min="0" step="1000" placeholder="75000">
+        </div>
+        <button class="btn-primary" id="savePersonBtn">Save</button>
+        <button class="btn-ghost" id="cancelPersonBtn">Cancel</button>
+      </div>
+
+      <table id="ratesTable" class="rates-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Name</th>
+            <th>Annual Salary</th>
+            <th>Hourly Rate</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="ratesBody">
+          <tr class="empty-row"><td colspan="5">No salaries saved yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

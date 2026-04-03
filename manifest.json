@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "meetingCost",
+  "version": "1.0.0",
+  "description": "Overlay the real cost of your meetings on Google Calendar.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://calendar.google.com/*"],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/storage.js",
+        "src/shared/calculator.js",
+        "src/content/parser.js",
+        "src/content/overlay.js",
+        "src/content/observer.js",
+        "src/content/content.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

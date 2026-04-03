@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>meetingCost</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <span class="logo">meetingCost</span>
+      <a id="openCalendar" href="#" class="cal-link" title="Open Google Calendar">&#128197;</a>
+    </div>
+
+    <div class="default-rate-row">
+      <span class="label">Default salary</span>
+      <span id="defaultSalaryDisplay" class="value">$60,000/yr</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="section-label">Quick add person</p>
+    <form id="quickAddForm">
+      <input type="email" id="quickEmail" placeholder="email@yourcompany.com" required autocomplete="off">
+      <div class="salary-row">
+        <span class="prefix">$</span>
+        <input type="number" id="quickSalary" placeholder="Annual salary" min="0" step="1000" required>
+      </div>
+      <input type="text" id="quickName" placeholder="Name (optional)">
+      <button type="submit" class="btn-primary">Save</button>
+      <span id="saveStatus" class="save-status"></span>
+    </form>
+
+    <div class="divider"></div>
+
+    <button id="openOptions" class="btn-options">Open full settings &rarr;</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
